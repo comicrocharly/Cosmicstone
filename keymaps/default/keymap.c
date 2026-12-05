@@ -94,7 +94,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [1] = LAYOUT(
         _______, _______, _______, _______, _______,  _______, _______, KC_1,     KC_2,     KC_3,    KC_0,    _______,
         _______, _______, _______, KC_UP,   _______,  _______, _______, KC_4,     KC_5,     KC_6,    KC_PAST, _______,
-        _______, _______, KC_LEFT, KC_DOWN, KC_RIGHT, _______, KC_PSCR, KC_7,     KC_8,     KC_9,    _______, KC_ENT,
+        _______, _______, KC_LEFT, KC_DOWN, KC_RIGHT, _______, _______, KC_7,     KC_8,     KC_9,    _______, KC_ENT,
         _______, _______, _______, _______, _______,  _______, _______, KC_MPRV, KC_MPLY, KC_MNXT, _______, _______,
         KC_MPLY, _______, _______, _______, _______,  _______, _______, _______,  _______
     ),
@@ -112,7 +112,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [3] = LAYOUT(
         _______,   KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
         _______,   S(KC_1), S(KC_2), KC_UP,   S(KC_4), S(KC_5), S(KC_6), S(KC_7), S(KC_8), S(KC_9), S(KC_0), KC_F12,
-        LSFT_CAPS, KC_GRV,  KC_LEFT, KC_DOWN, KC_RIGHT,TG(2),   _______, _______, KC_K,    KC_LBRC, KC_RBRC, KC_HOME,
+        LSFT_CAPS, KC_GRV,  KC_LEFT, KC_DOWN, KC_RIGHT,TG(2),   KC_PSCR, _______, KC_K,    KC_LBRC, KC_RBRC, KC_HOME,
         _______,   S(KC_3), DRGSCRL, MS_BTN3, SNIPING, _______, _______, TG(1),   _______, _______, KC_BSLS, KC_END,
         DPI_RST,   MS_BTN2, _______, _______, _______, _______, _______, _______, _______ 
     ),
