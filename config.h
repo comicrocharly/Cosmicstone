@@ -40,3 +40,8 @@
 #define OLED_DISPLAY_128X32
 #define OLED_TIMEOUT 20000
 #define OLED_BRIGHTNESS 128  // 0 - 255, default 255
+
+// The Bastardkb argos module (>=6) requires RGBLIGHT_LED_COUNT for its EEPROM
+// layout computation, even on keyboards without RGB LEDs: the module's RGB code
+// stays disabled (no RGBLIGHT_ENABLE / RGB_MATRIX_ENABLE), so 0 LEDs is correct.
+#define RGBLIGHT_LED_COUNT 0

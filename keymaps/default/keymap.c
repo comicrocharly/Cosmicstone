@@ -28,18 +28,18 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
         case DPI_UP:
             if (record->event.pressed) {    
-                bkpd_cycle_pointer_default_dpi(true);
+                bkpd_mode_current_cycle_dpi(true);
             }
             return false;
         case DPI_DN:
             if (record->event.pressed) {
-                bkpd_cycle_pointer_default_dpi(false);
+                bkpd_mode_current_cycle_dpi(false);
             }
             return false;
         case DPI_RST:
             if (record->event.pressed) {
-                bkpd_cycle_pointer_default_dpi(false);
-                bkpd_cycle_pointer_default_dpi(false);
+                bkpd_mode_current_cycle_dpi(false);
+                bkpd_mode_current_cycle_dpi(false);
             }
             return false;
 
@@ -161,11 +161,11 @@ bool encoder_update_user(uint8_t index, bool clockwise) {
 
         case 3:
             if (clockwise) {
-                bkpd_cycle_pointer_default_dpi(true);
-                snprintf(encoder_status, sizeof(encoder_status), "DPI+\n%4d", bkpd_get_pointer_default_dpi());
+                bkpd_mode_current_cycle_dpi(true);
+                snprintf(encoder_status, sizeof(encoder_status), "DPI+\n%4d", bkpd_mode_get_dpi(bkpd_mode_get_active_id()));
             } else {
-                bkpd_cycle_pointer_default_dpi(false);
-                snprintf(encoder_status, sizeof(encoder_status), "DPI-\n%4d", bkpd_get_pointer_default_dpi());
+                bkpd_mode_current_cycle_dpi(false);
+                snprintf(encoder_status, sizeof(encoder_status), "DPI-\n%4d", bkpd_mode_get_dpi(bkpd_mode_get_active_id()));
             }
             break;
     }
