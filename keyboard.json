@@ -29,6 +29,11 @@
         },
         "transport": {
             "watchdog": true
+        },
+        "usb_detect": {
+            "enabled": true,
+            "timeout": 5000,
+            "polling_interval": 25
         }
     },
 
