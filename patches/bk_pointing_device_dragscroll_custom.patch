@@ -1,0 +1,42 @@
+--- a/modules/Bastardkb/bk_pointing_device/bk_pointing_modes.c
++++ b/modules/Bastardkb/bk_pointing_device/bk_pointing_modes.c
+@@ -20,7 +20,7 @@
+ #include "bk_pointing_device.h"
+ #include "math.h"
+ 
+-#define BK_POINTING_DEVICE_DRAGSCROLL_BUFFER_SIZE 30
++#define BK_POINTING_DEVICE_DRAGSCROLL_BUFFER_SIZE 16
+ // #ifdef POINTING_DEVICE_DRIVER_digitizer
+ // #define BK_POINTING_DEVICE_CURSOR_BUFFER_SIZE_X 250
+ // #define BK_POINTING_DEVICE_CURSOR_BUFFER_SIZE_Y 400
+@@ -487,13 +487,23 @@
+     accumulate_buffer(&buffer_x, &buffer_y, mouse_report.x, mouse_report.y);
+     mouse_report.x = 0;
+     mouse_report.y = 0;
+-    if (abs(buffer_x) > BK_POINTING_DEVICE_DRAGSCROLL_BUFFER_SIZE) {
+-        mouse_report.h = buffer_x > 0 ? 1 : -1;
+-        buffer_x       = 0;
+-    }
+-    if (abs(buffer_y) > BK_POINTING_DEVICE_DRAGSCROLL_BUFFER_SIZE) {
+-        mouse_report.v = buffer_y > 0 ? 1 : -1;
+-        buffer_y       = 0;
++    // Scroll only on the DOMINANT axis: cleaner, more defined directions.
++    // Vertical movement won't leak into sideways scroll (and vice versa),
++    // because the minor axis is ignored and cleared when the dominant one fires.
++    int16_t abs_x = abs(buffer_x);
++    int16_t abs_y = abs(buffer_y);
++    if (abs_x > abs_y) {
++        if (abs_x > BK_POINTING_DEVICE_DRAGSCROLL_BUFFER_SIZE) {
++            mouse_report.h = buffer_x > 0 ? 1 : -1;
++            buffer_x = 0;
++            buffer_y = 0;
++        }
++    } else {
++        if (abs_y > BK_POINTING_DEVICE_DRAGSCROLL_BUFFER_SIZE) {
++            mouse_report.v = buffer_y > 0 ? 1 : -1;
++            buffer_y = 0;
++            buffer_x = 0;
++        }
+     }
+     return mouse_report;
+ }
